@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damage Control Forensics Suite</title>
+    <!-- Google Fonts for premium typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>Forensics Suite</h1>
+            <span>v1.0.0</span>
+        </div>
+        <nav>
+            <button class="tab-btn active" data-target="text-search" style="--accent: var(--magenta);">
+                <span class="icon">🔍</span> Text Semantic Search
+            </button>
+            <button class="tab-btn" data-target="image-search" style="--accent: var(--cyan);">
+                <span class="icon">🖼️</span> CLIP Image Search
+            </button>
+            <button class="tab-btn" data-target="deepfake-detect" style="--accent: var(--orange);">
+                <span class="icon">🎭</span> Deepfake Detection
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content">
+
+        <!-- TEXT SEARCH VIEW -->
+        <section id="text-search" class="view active">
+            <header>
+                <h2>Semantic Text Search</h2>
+                <p>Find exact sentences across documents (.txt, .md, .pdf, .docx, .html) matching the meaning of your
+                    query.</p>
+            </header>
+
+            <form class="action-form" id="form-text">
+                <div class="input-group">
+                    <label>Source Directory</label>
+                    <div class="dir-input-wrapper">
+                        <input type="text" name="source" id="text-source-input" placeholder="/home/rajat/Documents/..."
+                            required>
+                        <button type="button" class="dir-picker-btn" data-target="text-source-input"
+                            title="Select Folder">📁</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Search Query (Natural Language)</label>
+                    <input type="text" name="query" placeholder="e.g. Someone attacking people" required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Document Threshold</label>
+                        <input type="number" name="doc_threshold" step="0.05" value="0.10" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Sentence Threshold</label>
+                        <input type="number" name="sent_threshold" step="0.05" value="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Report Name</label>
+                        <input type="text" name="report" value="doc_search_report.pdf" required>
+                    </div>
+                </div>
+                <button type="submit" class="run-btn" style="--accent: var(--magenta);">Run Text Search</button>
+            </form>
+        </section>
+
+        <!-- IMAGE SEARCH VIEW -->
+        <section id="image-search" class="view">
+            <header>
+                <h2>CLIP Image Search</h2>
+                <p>Scan directories to find images that match your text description using OpenAI's CLIP model.</p>
+            </header>
+
+            <form class="action-form" id="form-image">
+                <div class="input-group">
+                    <label>Source Directory (Images)</label>
+                    <div class="dir-input-wrapper">
+                        <input type="text" name="source" id="img-source-input" placeholder="/home/rajat/Pictures/..."
+                            required>
+                        <button type="button" class="dir-picker-btn" data-target="img-source-input"
+                            title="Select Folder">📁</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Destination Directory (Results)</label>
+                    <div class="dir-input-wrapper">
+                        <input type="text" name="dest" id="img-dest-input" placeholder="/home/rajat/Pictures/results"
+                            required>
+                        <button type="button" class="dir-picker-btn" data-target="img-dest-input"
+                            title="Select Folder">📁</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Image Query</label>
+                    <input type="text" name="query" placeholder="e.g. A dog playing in the grass" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Similarity Threshold</label>
+                        <input type="number" name="threshold" step="0.05" value="0.25" required>
+                    </div>
+                </div>
+                <button type="submit" class="run-btn" style="--accent: var(--cyan);">Run Image Search</button>
+            </form>
+        </section>
+
+        <!-- DEEPFAKE DETECT VIEW -->
+        <section id="deepfake-detect" class="view">
+            <header>
+                <h2>Deepfake Detection</h2>
+                <p>Scan images and videos using MTCNN and XceptionNet (FaceForensics++) to flag suspected manipulated
+                    media.</p>
+            </header>
+
+            <form class="action-form" id="form-deepfake">
+                <div class="input-group">
+                    <label>Source Directory (Suspicious Media)</label>
+                    <div class="dir-input-wrapper">
+                        <input type="text" name="source" id="df-source-input" placeholder="/home/rajat/Downloads/..."
+                            required>
+                        <button type="button" class="dir-picker-btn" data-target="df-source-input"
+                            title="Select Folder">📁</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Destination Directory (Reports & Copied Fakes)</label>
+                    <div class="dir-input-wrapper">
+                        <input type="text" name="dest" id="df-dest-input" placeholder="/home/rajat/Downloads/scans"
+                            required>
+                        <button type="button" class="dir-picker-btn" data-target="df-dest-input"
+                            title="Select Folder">📁</button>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Video Frames Per Second (FPS)</label>
+                        <input type="number" name="fps" value="2" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Fake Classification Threshold</label>
+                        <input type="number" name="threshold" step="0.05" value="0.60" required>
+                    </div>
+                </div>
+                <button type="submit" class="run-btn" style="--accent: var(--orange);">Run Deepfake Scan</button>
+            </form>
+        </section>
+
+        <!-- TERMINAL OUTPUT -->
+        <section class="terminal-container">
+            <div class="terminal-header">
+                <h3>Live Execution Logs</h3>
+                <span class="status-indicator">Idle</span>
+            </div>
+            <div class="terminal-window" id="terminal-output">
+                Waiting to execute...
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
